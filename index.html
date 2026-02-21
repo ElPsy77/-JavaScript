@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusFlow — личный трекер продуктивности</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero" id="home">
+      <nav class="nav container">
+        <a class="brand" href="#home">FocusFlow</a>
+        <ul class="nav-links">
+          <li><a href="#features">Возможности</a></li>
+          <li><a href="#gallery">Слайдер</a></li>
+          <li><a href="#tasks">Задачи</a></li>
+          <li><a href="#signup">Регистрация</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero-content container">
+        <p class="badge">Индивидуальный проект по JavaScript</p>
+        <h1>Управляй задачами, временем и фокусом в одном интерфейсе</h1>
+        <p class="hero-text">
+          Мини-приложение с формой валидации, модальным окном, слайдером и
+          динамическим списком задач.
+        </p>
+        <button class="btn btn-accent" id="openModalBtn" type="button">
+          Открыть приветственное окно
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="section container" id="features">
+        <h2>Что реализовано</h2>
+        <div class="features-grid">
+          <article class="card">
+            <h3>Модальное окно</h3>
+            <p>Открытие по кнопке, закрытие по крестику, фону и клавише Esc.</p>
+          </article>
+          <article class="card">
+            <h3>Слайдер</h3>
+            <p>Переключение карточек кнопками и автоматическая смена слайдов.</p>
+          </article>
+          <article class="card">
+            <h3>Список задач</h3>
+            <p>Добавление, отметка выполнения и удаление задач в реальном времени.</p>
+          </article>
+          <article class="card">
+            <h3>Валидация формы</h3>
+            <p>Проверка имени, email, пароля и подтверждения с ошибками.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section container" id="gallery">
+        <h2>Слайдер продуктивности</h2>
+        <div class="slider" aria-label="Слайдер изображений">
+          <div class="slides" id="slides">
+            <article class="slide is-active">
+              <h3>Планируй день</h3>
+              <p>Составь 3 главные задачи утром, чтобы сохранить фокус.</p>
+            </article>
+            <article class="slide">
+              <h3>Работай блоками</h3>
+              <p>Метод 25/5 помогает держать концентрацию и не выгорать.</p>
+            </article>
+            <article class="slide">
+              <h3>Анализируй прогресс</h3>
+              <p>Вечером отмечай сделанное и корректируй план на завтра.</p>
+            </article>
+          </div>
+          <div class="slider-controls">
+            <button class="btn" id="prevSlide" type="button">Назад</button>
+            <button class="btn" id="nextSlide" type="button">Вперёд</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="tasks">
+        <h2>Динамический список задач</h2>
+        <form class="task-form" id="taskForm">
+          <label for="taskInput">Новая задача</label>
+          <div class="task-row">
+            <input
+              id="taskInput"
+              type="text"
+              placeholder="Например: Подготовить презентацию"
+            />
+            <button class="btn btn-accent" type="submit">Добавить</button>
+          </div>
+          <p class="error" id="taskError"></p>
+        </form>
+
+        <ul class="task-list" id="taskList"></ul>
+      </section>
+
+      <section class="section container" id="signup">
+        <h2>Форма регистрации</h2>
+        <form class="signup-form" id="signupForm" novalidate>
+          <div class="field">
+            <label for="name">Имя</label>
+            <input id="name" name="name" type="text" placeholder="Ваше имя" />
+            <p class="error" id="nameError"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+            />
+            <p class="error" id="emailError"></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Пароль</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Не менее 8 символов"
+            />
+            <p class="error" id="passwordError"></p>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Подтверждение пароля</label>
+            <input
+              id="confirmPassword"
+              name="confirmPassword"
+              type="password"
+              placeholder="Повторите пароль"
+            />
+            <p class="error" id="confirmPasswordError"></p>
+          </div>
+
+          <button class="btn btn-accent" type="submit">Зарегистрироваться</button>
+          <p class="success" id="formSuccess"></p>
+        </form>
+      </section>
+    </main>
+
+    <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-content" role="document">
+        <button class="modal-close" id="closeModalBtn" aria-label="Закрыть">
+          ×
+        </button>
+        <h2>Добро пожаловать в FocusFlow</h2>
+        <p>
+          Это демонстрационный проект для модуля JavaScript. Здесь собраны
+          ключевые интерактивные элементы на чистом JS.
+        </p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
